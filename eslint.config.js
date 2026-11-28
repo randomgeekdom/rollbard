@@ -7,7 +7,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["build/", ".react-router/", "node_modules/"] },
+  { ignores: ["build/", ".react-router/", "node_modules/", ".wrangler/", ".playwright-mcp/"] },
   js.configs.recommended,
   tseslint.configs.recommended,
   {

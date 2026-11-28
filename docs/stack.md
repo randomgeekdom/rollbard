@@ -14,7 +14,7 @@ The tools rollbard.com is built with, and the reasons for each choice. The site'
 | Package manager | **npm**                                                                 |
 | Lint / format   | ESLint (flat config) + Prettier                                         |
 | Hosting         | **Cloudflare** static hosting, auto-deploy from `master`                |
-| Domain          | Registered at **Hover**; DNS moves to Cloudflare                        |
+| Domain          | Registered at **Hover**; DNS hosted on **Cloudflare**                   |
 
 ## Framework: React Router v8 + prerender
 
@@ -57,7 +57,11 @@ content/
 - **Cloudflare Workers** static assets (`wrangler.jsonc`, no server code), connected to the GitHub repo with Workers Builds. Every push to `master` deploys to production, and other branches get preview URLs.
 - The build copies `__spa-fallback.html` to `404.html`, so unknown URLs get a real 404 status.
 - Free tier, global CDN and no bandwidth cap. That matters once SuperSphere is served from the site.
-- **rollbard.com stays registered at Hover.** Its nameservers will point to Cloudflare, so Cloudflare can serve the bare domain (`rollbard.com`). Hover can't point the bare domain at a CNAME. If Hover email or other services use the domain, copy their DNS records (MX, TXT) into Cloudflare before switching nameservers.
+- **rollbard.com stays registered at Hover**, but its nameservers point to Cloudflare (`collins.ns.cloudflare.com`, `uriah.ns.cloudflare.com`), so DNS is managed in the Cloudflare dashboard. Hover's own DNS records are no longer used.
+- `https://rollbard.com` is the only production address. It is attached to the Worker as a custom domain by `routes` in `wrangler.jsonc`. `workers_dev` is off, so the old `rollbard.<account>.workers.dev` address no longer serves the site. Per-version preview URLs on workers.dev stay on.
+- `www.rollbard.com` has a placeholder proxied `AAAA 100::` record, and a Cloudflare Redirect Rule sends it to `https://rollbard.com` with a 301, keeping the path and query string. **Always Use HTTPS** is on.
+- The domain sends no email: a null MX (`MX 0 .`), SPF `v=spf1 -all` and DMARC `v=DMARC1; p=reject;` stop others from sending mail as rollbard.com. Replace these with the provider's records if email is ever added.
+- Not set up yet: DNSSEC (turn on in Cloudflare, then add the DS record at Hover) and HSTS.
 
 ## SuperSphere
 

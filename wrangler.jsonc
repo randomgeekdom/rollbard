@@ -3,7 +3,11 @@
   // Static files only: there is no Worker script.
   "name": "rollbard",
   "compatibility_date": "2026-11-01",
-  "workers_dev": true,
+  // rollbard.com is the only production address. www.rollbard.com is
+  // redirected to it by a Redirect Rule in the Cloudflare dashboard.
+  "routes": [{ "pattern": "rollbard.com", "custom_domain": true }],
+  "workers_dev": false,
+  // Per-version preview URLs on workers.dev, for checking branches before merge.
   "preview_urls": true,
   "assets": {
     "directory": "./build/client",
