@@ -1,0 +1,79 @@
+.card {
+  --notch: var(--notch-lg);
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text);
+}
+
+/* Media follows the card's top-left notch, inside the border. */
+.media {
+  --_n: calc(var(--notch) - var(--notch-border) * 0.586);
+  margin: var(--notch-border) var(--notch-border) 0;
+  overflow: hidden;
+  clip-path: polygon(var(--_n) 0, 100% 0, 100% 100%, 0 100%, 0 var(--_n));
+}
+
+.media > img,
+.media > svg,
+.media > video {
+  width: 100%;
+  height: auto;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.title {
+  margin-bottom: var(--space-2);
+}
+
+.text {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.text > :last-child {
+  margin-bottom: 0;
+}
+
+/* Whole-card link: the title link's ::after covers the card. */
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.linked:has(.link:hover) {
+  --notch-edge: var(--color-accent);
+}
+
+.linked:has(.link:hover) .link {
+  color: var(--color-accent);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.linked:has(.link:focus-visible) {
+  filter: drop-shadow(2px 0 0 var(--color-bg)) drop-shadow(-2px 0 0 var(--color-bg))
+    drop-shadow(0 2px 0 var(--color-bg)) drop-shadow(0 -2px 0 var(--color-bg))
+    drop-shadow(2px 0 0 var(--color-focus)) drop-shadow(-2px 0 0 var(--color-focus))
+    drop-shadow(0 2px 0 var(--color-focus)) drop-shadow(0 -2px 0 var(--color-focus));
+}

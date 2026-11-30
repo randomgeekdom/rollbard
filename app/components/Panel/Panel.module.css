@@ -1,0 +1,17 @@
+.panel {
+  --notch: var(--notch-xl);
+  --notch-edge: var(--color-panel);
+  --notch-fill: var(--color-panel);
+  --notch-border: 0px;
+  --color-text-muted: var(--color-on-panel-muted);
+  --color-accent: var(--brand-cobalt);
+  --color-focus: var(--brand-cobalt);
+  --color-on-accent: #ffffff;
+  --color-bg: var(--color-panel);
+  padding: var(--space-4);
+  color: var(--color-on-panel);
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}

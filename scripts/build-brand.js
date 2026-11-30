@@ -58,8 +58,10 @@ function monoBody(colour, id) {
   );
 }
 
+// Without a label the SVG is decorative (aria-hidden), for inlining inside an element that is labelled.
 function svg(viewBox, body, label) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="${label}">${body}</svg>\n`;
+  const a11y = label ? `role="img" aria-label="${label}"` : `aria-hidden="true"`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" ${a11y}>${body}</svg>\n`;
 }
 
 // Wordmark: "ROLLBARD" in Chakra Petch 700 over "STUDIOS" in Atkinson Hyperlegible Next.
@@ -157,6 +159,8 @@ const files = {
   ),
   "lockup-ink.svg": svg(`0 0 ${r(lockW)} ${r(lockH)}`, lockup(C.ink), "Rollbard Studios"),
   "lockup-paper.svg": svg(`0 0 ${r(lockW)} ${r(lockH)}`, lockup(C.paper), "Rollbard Studios"),
+  // Themeable lockup for the site: the wordmark takes the text colour. Inlined by <Logo>.
+  "lockup.svg": svg(`0 0 ${r(lockW)} ${r(lockH)}`, lockup("currentColor")),
 };
 
 mkdirSync(BRAND_DIR, { recursive: true });

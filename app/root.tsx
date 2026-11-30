@@ -9,19 +9,25 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { Container } from "./components/Container/Container";
+import { SiteLayout } from "./components/SiteLayout/SiteLayout";
+import { themeScript } from "./lib/theme";
 import "@fontsource/atkinson-hyperlegible-next/400.css";
 import "@fontsource/atkinson-hyperlegible-next/700.css";
 import "@fontsource/chakra-petch/500.css";
 import "@fontsource/chakra-petch/700.css";
 import "./styles/tokens.css";
 import "./styles/global.css";
+import "./styles/notch.css";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Applies a saved light/dark choice before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -40,7 +46,11 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <SiteLayout>
+      <Outlet />
+    </SiteLayout>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
@@ -55,9 +65,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main>
-      <h1>{title}</h1>
-      <p>{details}</p>
-    </main>
+    <SiteLayout>
+      <Container width="narrow">
+        <h1 style={{ marginTop: "var(--space-6)" }}>{title}</h1>
+        <p>{details}</p>
+      </Container>
+    </SiteLayout>
   );
 }

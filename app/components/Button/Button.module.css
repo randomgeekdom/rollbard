@@ -1,0 +1,60 @@
+.button {
+  --notch: var(--notch-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.lg {
+  min-height: 52px;
+  padding: 0.7rem 1.65rem;
+  font-size: var(--font-size-lg);
+}
+
+.primary {
+  --notch-edge: var(--color-accent);
+  --notch-fill: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Star green with ink text in both themes. */
+.go {
+  --notch-edge: var(--brand-star);
+  --notch-fill: var(--brand-star);
+  color: var(--brand-ink);
+}
+
+.secondary {
+  --notch-edge: var(--color-accent);
+  --notch-fill: var(--color-bg);
+  --notch-border: 2px;
+  color: var(--color-accent);
+}

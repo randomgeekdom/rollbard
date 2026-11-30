@@ -1,0 +1,78 @@
+/*
+ * Notched corners: the house shape (top-left and bottom-right cut, like a JRPG
+ * menu window). Add the global class `notch` and tune it with custom properties:
+ *
+ *   --notch         corner size (--notch-sm/md/lg/xl tokens)
+ *   --notch-edge    border colour
+ *   --notch-fill    background colour
+ *   --notch-border  border width (0 for a solid shape)
+ *
+ * The shape is drawn on two pseudo-element layers behind the content, not on the
+ * element itself, so content isn't clipped and the focus ring (a stack of
+ * drop-shadows) can follow the cut. Elements using it must not set their own
+ * background, ::before or ::after.
+ *
+ * Defaults sit in :where() so component CSS Modules override them regardless of
+ * load order. CSS corner-shape: bevel could replace the layers once Firefox and
+ * Safari support it.
+ */
+:where(.notch) {
+  --notch: var(--notch-md);
+  --notch-edge: var(--color-border);
+  --notch-fill: var(--color-surface);
+  --notch-border: 1px;
+  position: relative;
+  isolation: isolate;
+}
+
+.notch::before,
+.notch::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(
+    var(--_n) 0,
+    100% 0,
+    100% calc(100% - var(--_n)),
+    calc(100% - var(--_n)) 100%,
+    0 100%,
+    0 var(--_n)
+  );
+}
+
+.notch::before {
+  --_n: var(--notch);
+  inset: 0;
+  background: var(--notch-edge);
+}
+
+/* Inset by the border width; the smaller cut (n - b * (2 - sqrt 2)) keeps the
+   diagonal border as thick as the straight ones. */
+.notch::after {
+  --_n: max(0px, calc(var(--notch) - var(--notch-border) * 0.586));
+  inset: var(--notch-border);
+  background: var(--notch-fill);
+}
+
+/* Focus ring that follows the notch: 2px gap in the page colour, then 2px ring. */
+.notch:focus-visible,
+.notch-focus {
+  outline: none;
+  filter: drop-shadow(2px 0 0 var(--color-bg)) drop-shadow(-2px 0 0 var(--color-bg))
+    drop-shadow(0 2px 0 var(--color-bg)) drop-shadow(0 -2px 0 var(--color-bg))
+    drop-shadow(2px 0 0 var(--color-focus)) drop-shadow(-2px 0 0 var(--color-focus))
+    drop-shadow(0 2px 0 var(--color-focus)) drop-shadow(0 -2px 0 var(--color-focus));
+}
+
+@media (forced-colors: active) {
+  .notch {
+    border: 1px solid CanvasText;
+  }
+
+  .notch:focus-visible,
+  .notch-focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

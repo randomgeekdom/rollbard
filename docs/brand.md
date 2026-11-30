@@ -115,4 +115,17 @@ Both are OFL and self-hosted through Fontsource, so pages make no requests to Go
 
 ### Recurring shape
 
-Notched (cut) corners on buttons, cards and panels, from menu windows. Built in the Design system basics item.
+Notched (cut) corners on buttons, cards, tags and panels, from menu windows: the **top-left and bottom-right** corners are cut, never all four. Sizes: 5px tags, 8px buttons, 14px cards, 18px panels. Built as the global `notch` class in `app/styles/notch.css`; don't hand-roll clip paths.
+
+### Components and theme
+
+Shared components live in `app/components/` and are all shown on `/styleguide` (unlinked, noindex):
+
+- **Button**: primary (cobalt), go (star green, at most one per page, for the main action), secondary (cobalt outline). Sizes md and lg.
+- **Card**: notched surface with optional media, tags and a whole-card link.
+- **Tag**: game type (neutral), in development (copper), released (green).
+- **Panel**: parchment with ink text in both themes; the one warm call-out on a page.
+- **Logo**: the lockup is inlined so the wordmark follows the theme (`lockup.svg`, wordmark in `currentColor`). The ink/paper files are for press and print.
+- **SiteLayout**: skip link, header, main, footer. A route opts out with `export const handle = { bare: true }`.
+
+Light/dark: the OS decides until the visitor uses the theme button; their choice is saved in `localStorage` and set as `data-theme` on `<html>` before first paint. Theme colours are defined once each with `light-dark()` in `app/styles/tokens.css`. Header and footer links come from `app/site.ts` and only appear once their page is live.

@@ -1,0 +1,18 @@
+.logo {
+  display: block;
+  color: var(--color-text);
+}
+
+.lockup {
+  min-width: 120px;
+}
+
+.lockup :global(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.mark {
+  min-width: 48px;
+  height: auto;
+}

@@ -1,6 +1,10 @@
 /*
  * Design tokens. Palette and type come from the Visual identity item; see
- * docs/brand.md section 8. Light is the default; dark follows the OS setting.
+ * docs/brand.md section 8.
+ *
+ * Theme colours use light-dark(): the first value is the light theme, the second
+ * the dark one. `color-scheme` on <html> picks between them. With no saved choice
+ * the OS decides; the theme toggle pins it with data-theme="light" | "dark".
  */
 :root {
   color-scheme: light dark;
@@ -14,15 +18,21 @@
   --brand-parchment: #f3d9b8;
 
   /* Theme colours */
-  --color-bg: var(--brand-paper);
-  --color-surface: #ffffff;
-  --color-text: var(--brand-ink);
-  --color-text-muted: #4a4d66;
-  --color-accent: var(--brand-cobalt);
-  --color-on-accent: #ffffff;
-  --color-go: #12873f;
-  --color-spark: #a4521f;
-  --color-border: #d9d4c8;
+  --color-bg: light-dark(var(--brand-paper), #12142a);
+  --color-surface: light-dark(#ffffff, #1a1d3a);
+  --color-text: light-dark(var(--brand-ink), #f1ede4);
+  --color-text-muted: light-dark(#4a4d66, #b3b4c8);
+  --color-accent: light-dark(var(--brand-cobalt), #8ea0ff);
+  --color-on-accent: light-dark(#ffffff, #12142a);
+  --color-go: light-dark(#12873f, var(--brand-star));
+  --color-spark: light-dark(#a4521f, var(--brand-copper));
+  --color-border: light-dark(#d9d4c8, #2c3058);
+  --color-focus: var(--color-accent);
+
+  /* Parchment panels keep ink text in both themes */
+  --color-panel: var(--brand-parchment);
+  --color-on-panel: var(--brand-ink);
+  --color-on-panel-muted: #5a4630;
 
   /* Type */
   --font-body:
@@ -44,22 +54,26 @@
   --space-5: 2rem;
   --space-6: 3rem;
 
-  /* Radius */
+  /* Layout */
+  --width-page: 75rem;
+  --width-narrow: 42rem;
+  --gutter: max(5vw, var(--space-3));
+
+  /* Notched corners (see app/styles/notch.css) */
+  --notch-sm: 5px;
+  --notch-md: 8px;
+  --notch-lg: 14px;
+  --notch-xl: 18px;
+
+  /* Radius (for the rare rounded thing; the house shape is the notch) */
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #12142a;
-    --color-surface: #1a1d3a;
-    --color-text: #f1ede4;
-    --color-text-muted: #b3b4c8;
-    --color-accent: #8ea0ff;
-    --color-on-accent: #12142a;
-    --color-go: var(--brand-star);
-    --color-spark: var(--brand-copper);
-    --color-border: #2c3058;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
