@@ -10,14 +10,14 @@ The name covers both sides of the studio. On the tabletop, dice are rolled and s
 
 ## 2. Mission line
 
-> **We make games worth retelling.**
+> **Games built from the rules up.**
 
-It's short, works for both tabletop and digital, and it's what a bard does. Use it as the site tagline and in social bios.
+It says the studio's real difference (mechanics first, section 7) in plain words, and it fits a rulebook and an arcade game equally. It doesn't lean on the dice-and-story theme, which keeps that theme light. Use it as the site tagline and in social bios.
 
 Alternates kept on file:
 
-- "Games where the dice and the story roll together."
-- "Tabletop and digital games built for the stories players tell."
+- "We build games from the rules up." (the same line in the first person)
+- "Retro science-fantasy for the table and the screen." (more descriptive)
 
 ## 3. Who we are
 
