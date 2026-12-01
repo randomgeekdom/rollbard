@@ -36,6 +36,7 @@ content/
 ```
 
 - Front matter is parsed with `gray-matter` and checked with **Zod** schemas. A missing or invalid field fails the build.
+- **Games are wired up** (Home page item): `app/lib/games.server.ts` reads `content/games/*.md` at build time (the file name is the slug). Fields so far: `title`, `type` (`tabletop` | `video`), `status` (`in-development` | `released`), `pitch`, `statusNote`, `order`. Routes call it from a `loader`, which runs during prerendering. The `.server` suffix keeps it out of the browser bundle. Placeholder cover art lives in `app/games/covers.tsx` until real art exists.
 - Markdown bodies are rendered to HTML with `unified` / `remark` / `rehype`.
 - Download files (PDFs, sheets) are stored in `public/downloads/` until the Free downloads item decides on hosting.
 
