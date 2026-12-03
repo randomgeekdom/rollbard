@@ -11,7 +11,10 @@ import { z } from "zod";
 const frontMatter = z.object({
   title: z.string().min(1),
   type: z.enum(["tabletop", "video"]),
-  status: z.enum(["in-development", "released"]),
+  /** Replaces the type's tag text, e.g. "Terra Machina adventure" for a supplement. */
+  label: z.string().min(1).optional(),
+  /** planned: announced, not started. Planned games show on /games but not the home page. */
+  status: z.enum(["planned", "in-development", "released"]),
   /** One or two sentences: what the game is. */
   pitch: z.string().min(1),
   /** Where it's at, in plain words. */

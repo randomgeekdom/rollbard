@@ -6,11 +6,13 @@ export const typeLabel: Record<Game["type"], string> = {
 };
 
 export const statusLabel: Record<Game["status"], string> = {
+  planned: "Planned",
   "in-development": "In development",
   released: "Released",
 };
 
-export const statusTone: Record<Game["status"], "dev" | "released"> = {
+export const statusTone: Record<Game["status"], "planned" | "dev" | "released"> = {
+  planned: "planned",
   "in-development": "dev",
   released: "released",
 };

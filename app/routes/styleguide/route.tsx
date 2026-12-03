@@ -108,6 +108,7 @@ export default function Styleguide() {
         <div className={styles.row}>
           <Tag>Tabletop RPG</Tag>
           <Tag>Video game</Tag>
+          <Tag tone="planned">Planned</Tag>
           <Tag tone="dev">In development</Tag>
           <Tag tone="released">Released</Tag>
         </div>

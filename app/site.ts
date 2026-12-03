@@ -6,7 +6,7 @@
 export type SiteLink = { label: string; to: string; live: boolean };
 
 export const mainNav: SiteLink[] = [
-  { label: "Games", to: "/games", live: false },
+  { label: "Games", to: "/games", live: true },
   { label: "Devlog", to: "/devlog", live: false },
   { label: "Free", to: "/free", live: false },
   { label: "About", to: "/about", live: false },

@@ -1,9 +1,6 @@
 import { Button } from "../../components/Button/Button";
-import { Card } from "../../components/Card/Card";
 import { Container } from "../../components/Container/Container";
-import { Tag } from "../../components/Tag/Tag";
-import { GameCover } from "../../games/covers";
-import { statusLabel, statusTone, typeLabel } from "../../games/labels";
+import { GameCard } from "../../games/GameCard";
 import { getGames } from "../../lib/games.server";
 import type { Route } from "./+types/route";
 import styles from "./styles.module.css";
@@ -20,8 +17,9 @@ export function meta(_: Route.MetaArgs) {
 }
 
 // Runs at build time; the result is baked into the prerendered page.
+// Planned games aren't being made yet, so they're only listed on /games.
 export function loader() {
-  return { games: getGames() };
+  return { games: getGames().filter((game) => game.status !== "planned") };
 }
 
 /** The d20 from the logo, large, as hero artwork. */
@@ -66,23 +64,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <h2 id="games">What we&apos;re making</h2>
         <div className={styles.grid}>
           {games.map((game) => (
-            <Card
-              key={game.slug}
-              title={game.title}
-              headingLevel={3}
-              media={<GameCover slug={game.slug} />}
-              tags={
-                <>
-                  <Tag>{typeLabel[game.type]}</Tag>
-                  <Tag tone={statusTone[game.status]}>{statusLabel[game.status]}</Tag>
-                </>
-              }
-            >
-              <p className={styles.pitch}>{game.pitch}</p>
-              <p>
-                <b>Where it&apos;s at:</b> {game.statusNote}
-              </p>
-            </Card>
+            <GameCard key={game.slug} game={game} />
           ))}
         </div>
       </Container>

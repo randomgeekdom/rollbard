@@ -12,6 +12,11 @@
   color: var(--color-text-muted);
 }
 
+.planned {
+  --notch-edge: var(--color-accent);
+  color: var(--color-accent);
+}
+
 .dev {
   --notch-edge: var(--color-spark);
   color: var(--color-spark);
