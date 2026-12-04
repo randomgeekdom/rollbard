@@ -1,0 +1,157 @@
+.page {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.back {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.header {
+  max-width: 44rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  margin-bottom: var(--space-3);
+}
+
+.lede {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+/* Art cut to the house shape (top-left and bottom-right corners). */
+.cover,
+.shot {
+  --_n: var(--notch-xl);
+  overflow: hidden;
+  clip-path: polygon(
+    var(--_n) 0,
+    100% 0,
+    100% calc(100% - var(--_n)),
+    calc(100% - var(--_n)) 100%,
+    0 100%,
+    0 var(--_n)
+  );
+}
+
+.cover {
+  margin-bottom: var(--space-5);
+}
+
+.cover > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Side panel on the right on wide screens; first (above the cover) on narrow ones. */
+.columns {
+  display: grid;
+  margin-top: var(--space-5);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  .facts {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.facts {
+  --notch: var(--notch-lg);
+  padding: var(--space-4);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+}
+
+.list > div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--space-2);
+}
+
+.list dt {
+  color: var(--color-spark);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.list dd {
+  margin: 0;
+}
+
+.note {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.getIt {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--font-size-md);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notYet {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.prose {
+  max-width: 44rem;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.media {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
