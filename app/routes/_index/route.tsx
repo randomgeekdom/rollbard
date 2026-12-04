@@ -1,5 +1,6 @@
 import { Button } from "../../components/Button/Button";
 import { Container } from "../../components/Container/Container";
+import { Principles } from "../../components/Principles/Principles";
 import { GameCard } from "../../games/GameCard";
 import { getGames } from "../../lib/games.server";
 import type { Route } from "./+types/route";
@@ -72,20 +73,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <section className={styles.how} aria-labelledby="how">
         <Container className={styles.howInner}>
           <h2 id="how">How we work</h2>
-          <div>
-            <h3 className={styles.principle}>Mechanics first</h3>
-            <p>
-              Every game starts with how it plays. The rules are the heart of it, and everything
-              else serves them.
-            </p>
-          </div>
-          <div>
-            <h3 className={styles.principle}>Designed, then refined</h3>
-            <p>
-              We test, tune and rewrite until each rule earns its place. Nothing stays in just for
-              show.
-            </p>
-          </div>
+          <Principles />
         </Container>
       </section>
     </>

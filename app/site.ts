@@ -9,7 +9,7 @@ export const mainNav: SiteLink[] = [
   { label: "Games", to: "/games", live: true },
   { label: "Devlog", to: "/devlog", live: false },
   { label: "Free", to: "/free", live: false },
-  { label: "About", to: "/about", live: false },
+  { label: "About", to: "/about", live: true },
 ];
 
 export const studioLinks: SiteLink[] = [

@@ -1,0 +1,62 @@
+.page {
+  padding-block: var(--space-6);
+}
+
+.page section {
+  margin-top: var(--space-6);
+}
+
+.lede {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+/* Text with a picture beside it; the picture drops below the text on narrow screens. */
+.withArt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+}
+
+.withArt > div {
+  flex: 999 1 22rem;
+}
+
+.withArt > div > :last-child {
+  margin-bottom: 0;
+}
+
+.mark,
+.avatar {
+  flex: 0 0 auto;
+  width: 8rem;
+}
+
+.avatar {
+  height: 8rem;
+}
+
+/* Avatar cut to the house shape. */
+.avatar {
+  --_n: var(--notch-xl);
+  object-fit: cover;
+  clip-path: polygon(
+    var(--_n) 0,
+    100% 0,
+    100% calc(100% - var(--_n)),
+    calc(100% - var(--_n)) 100%,
+    0 100%,
+    0 var(--_n)
+  );
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.cta {
+  margin: var(--space-6) 0 0;
+}
