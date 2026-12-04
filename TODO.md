@@ -29,7 +29,7 @@ Status markers: `[ ]` todo · `[~]` in progress (design presented, awaiting deci
 - [x] **Game detail page template** — Pitch, media, status, platforms/formats, where to get it. Then link the game cards on `/` and `/games` to their pages (pass `to` to `GameCard`). Decide whether planned games get a page yet or stay unlinked.
 - [x] **About page** — The studio, the people, the story.
 - [ ] **About avatar** — Add Anthony's avatar (an illustrated avatar, not a photo) as `app/assets/about/avatar.{png,jpg,webp,svg}`. `/about` picks it up automatically and cuts it to the notched shape; until then the logo mark stands in. Check the alt text once it's in.
-- [ ] **Contact** — Contact method(s) and press/business inquiries.
+- [~] **Contact** — Contact method(s) and press/business inquiries.
 - [ ] **Press kit** — `/press` page: boilerplate, logos, screenshots, fact sheet, contact.
 - [ ] **SuperSphere play page** — `/games/supersphere/play`: full-screen page for the Phaser game, and how the game's build gets into the site's deploy. Add a "Play" link to SuperSphere's page (front matter `links`, or a dedicated play button in the side panel).
 
